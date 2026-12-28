@@ -1,10 +1,13 @@
-# Verification and limitations
+
+# Verification and Limitations
 
 [← Back to README](../README.md)
 
-- **Autopilot:** Hardware import, profile assignment, naming and Entra join verified. Intune MDM enrollment did not complete. The later manual MDM enrollment returned `0x80180024`; the VM was retired from the local lab rather than reset.
-- **Teams:** Support restored access through Edge workaround; the Chrome fault remained open.
-- **ITIL:** Linked problem and change records were not shown as resolved in latest evidence.
-- **Offboarding:** Cloud admin actions recorded; interactive blocked-sign-in test was not completed. On-premises AD offboarding and physical asset collection excluded from final scope.
-- **Asset management:** Excel asset register AST-001 was demonstrated during laptop provisioning (IT-2), not as a separate final scenario.
-- **Lab architecture:** Local AD and cloud Entra exercises used separate identities; no Entra Connect synchronization was implemented.
+| Component | Status | Verification / Limitations |
+|---|---|---|
+| Windows Autopilot | Partially completed | Device registration, profile assignment, naming and Entra join succeeded. Intune MDM enrollment failed with `0x80180024`. |
+| Microsoft Teams | Workaround applied | Camera functionality restored through Microsoft Edge. The Chrome-specific issue remained unresolved. |
+| ITIL Problem & Change Management | Open | Problem and change records were created, but final resolution was not verified. |
+| Employee Offboarding | Completed with limitations | Cloud account disabled, sessions revoked and group membership updated. Interactive blocked-sign-in testing was not performed. |
+| Asset Management | Completed | Excel asset register `AST-001` demonstrated during laptop provisioning (IT-2). |
+| Hybrid Identity | Not implemented | On-premises Active Directory and Microsoft Entra ID were managed separately without directory synchronization. |
