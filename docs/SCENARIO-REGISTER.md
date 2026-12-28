@@ -2,7 +2,7 @@
 
 [← Back to README](../README.md)
 
-This index follows the **order of work completed**, not the changing 30-scenario roadmap. Twenty-three Jira IDs plus the separate app-deployment exercise represent **24 work items**, including partial or open work. The final employee-offboarding exercise was **Scenario 28** in the revised roadmap.
+This index follows the **order of work completed**. Twenty-three Jira IDs plus the separate app-deployment exercise represent **24 work items**, including partial or open work. 
 
 | Work order | Practical task | Jira | Recorded outcome |
 |---:|---|---|---|
@@ -31,8 +31,8 @@ This index follows the **order of work completed**, not the changing 30-scenario
 | 23 | Windows Autopilot registration / deployment | IT-22 | **Partially completed**; MDM enrollment failed |
 | 24 | Cloud employee offboarding (**original Scenario 28**) | IT-23 | Account administration completed; interactive failed-login test not done |
 
-## Not included as completed
 
-Original roadmap items 24–27 (hybrid identity, BYOD/mobile management, macOS, and a separately-numbered lifecycle / asset scenario) were deferred or absorbed into earlier work. Automation (29) was removed; ServiceNow (30) was deferred.
 
-**Evidence warning:** Screenshot numbers and Jira work-item IDs are not interchangeable. The source evidence includes 203 images, many of which contain intermediate configuration and troubleshooting screens.
+
+
+
