@@ -115,8 +115,9 @@ The images below are **selected evidence**, not a complete 203-image gallery. Cl
 The full [**scenario register**](docs/SCENARIO-REGISTER.md) covers the work from onboarding and asset tracking to AD, networking, Microsoft 365, Intune, BitLocker, Autopilot and cloud offboarding. It preserves the difference between *scenario numbers*, *Jira IDs* and *verified outcomes*.
 
 ## Read the detailed Medium write-ups
+### Published Articles
+- [01 — Service Desk & Employee Lifecycle](https://medium.com/@shamin.islam.professional/from-onboarding-to-offboarding-building-an-it-service-desk-home-lab-4a8e52fffde4?postPublishedType=initial)
 
-Medium will host the narrative explanations, grouped into **five subject-based articles**. The articles are not yet published, so live URLs will be added only after publication:
 
 [**Medium article index and link instructions**](docs/MEDIUM-ARTICLES.md)
 
