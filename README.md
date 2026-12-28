@@ -1,8 +1,8 @@
 # Enterprise IT Support Home Lab
 
-**A practical, evidence-led IT Support portfolio covering service desk operations, Windows troubleshooting, Active Directory, Microsoft 365 and endpoint management.**
+**Hands-on IT Support home lab covering service desk operations, Windows troubleshooting, Active Directory, Microsoft 365 and Intune.**
 
-Built as a **simulated enterprise environment**, not as paid IT employment. All users and incidents are lab scenarios. Results are stated only where the evidence supports them.
+A simulated enterprise environment for practising real-world IT support tasks.
 
 **Windows Server · Windows 11 · Active Directory · Entra ID · Microsoft 365 · Intune · Jira Service Management · VMware Workstation**
 
@@ -122,4 +122,3 @@ Medium will host the narrative explanations, grouped into **five subject-based a
 
 ---
 
-*Privacy notice: screenshots are from a simulated lab. Review all evidence for names, email addresses, tenant IDs, serial numbers, IP addresses, tokens and recovery information before making this repository public.*
