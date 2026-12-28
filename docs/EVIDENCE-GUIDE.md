@@ -19,4 +19,4 @@ These are **full-frame** images (rather than zoomed crops). Review each one agai
 | [187-entra-offboarding-account-disabled.png](../evidence/187-entra-offboarding-account-disabled.png) | Account disabled in Entra | Proves administrative disablement, not an attempted blocked sign-in. |
 | [192-jira-employee-offboarding-resolved.png](../evidence/192-jira-employee-offboarding-resolved.png) | Offboarding Jira resolution | Shows service request closed, not validation of every optional offboarding action. |
 
-The README shows five screenshots; the others can be reached from this evidence guide. Add extra evidence only if it clarifies the cause, fix or verification of a particular scenario.
+
