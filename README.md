@@ -120,6 +120,8 @@ The full [**scenario register**](docs/SCENARIO-REGISTER.md) covers the work from
 - [02 — Active Directory & Identity Management](https://medium.com/@shamin.islam.professional/five-hands-on-identity-support-cases-active-directory-group-policy-and-entra-id-84d284ea2803?postPublishedType=initial)
 - [03 — Windows Desktop & Networking](https://medium.com/@shamin.islam.professional/six-hands-on-windows-and-network-support-cases-dns-dhcp-vpn-rdp-and-more-da3370b3d199)
 - [04 — Microsoft 365 Administration](https://medium.com/@shamin.islam.professional/four-hands-on-microsoft-365-support-cases-exchange-teams-onedrive-and-sharepoint-517285b0eddd?postPublishedType=initial)
+-  [05 — Microsoft Intune & Endpoint Security](https://medium.com/@shamin.islam.professional/four-hands-on-microsoft-intune-labs-7-zip-windows-update-bitlocker-and-autopilot-797f8bf491ad?postPublishedType=repub)
+
 
 
 
