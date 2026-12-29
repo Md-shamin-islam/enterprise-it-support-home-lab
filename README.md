@@ -118,6 +118,7 @@ The full [**scenario register**](docs/SCENARIO-REGISTER.md) covers the work from
 ### Published Articles
 - [01 — Service Desk & Employee Lifecycle](https://medium.com/@shamin.islam.professional/from-onboarding-to-offboarding-building-an-it-service-desk-home-lab-4a8e52fffde4?postPublishedType=initial)
 - [02 — Active Directory & Identity Management](https://medium.com/@shamin.islam.professional/five-hands-on-identity-support-cases-active-directory-group-policy-and-entra-id-84d284ea2803?postPublishedType=initial)
+- [03 — Windows Desktop & Networking](https://medium.com/@shamin.islam.professional/six-hands-on-windows-and-network-support-cases-dns-dhcp-vpn-rdp-and-more-da3370b3d199)
 
 
 [**Medium article index and link instructions**](docs/MEDIUM-ARTICLES.md)
