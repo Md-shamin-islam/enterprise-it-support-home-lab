@@ -117,6 +117,7 @@ The full [**scenario register**](docs/SCENARIO-REGISTER.md) covers the work from
 ## Read the detailed Medium write-ups
 ### Published Articles
 - [01 — Service Desk & Employee Lifecycle](https://medium.com/@shamin.islam.professional/from-onboarding-to-offboarding-building-an-it-service-desk-home-lab-4a8e52fffde4?postPublishedType=initial)
+- [02 — Active Directory & Identity Management](https://medium.com/@shamin.islam.professional/five-hands-on-identity-support-cases-active-directory-group-policy-and-entra-id-84d284ea2803?postPublishedType=initial)
 
 
 [**Medium article index and link instructions**](docs/MEDIUM-ARTICLES.md)
