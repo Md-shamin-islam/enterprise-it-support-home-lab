@@ -1,132 +1,142 @@
+
 # Enterprise IT Support Home Lab
 
-**Hands-on IT Support home lab covering service desk operations, Windows troubleshooting, Active Directory, Microsoft 365 and Intune.**
+**Hands-on L1/L2 IT Support portfolio covering Active Directory, Windows troubleshooting, Microsoft 365, Intune, networking and Jira Service Management.**
 
-A simulated enterprise environment for practising real-world IT support tasks.
+A simulated enterprise environment built to practise common service desk tasks, troubleshoot technical issues and document verified outcomes.
 
-**Windows Server · Windows 11 · Active Directory · Entra ID · Microsoft 365 · Intune · Jira Service Management · VMware Workstation**
+**Technologies:** Windows Server · Windows 11 · Active Directory · Entra ID · Microsoft 365 · Intune · Jira Service Management · VMware Workstation
 
-[**Scenario index (all recorded work)**](docs/SCENARIO-REGISTER.md) · [**Evidence guide**](docs/EVIDENCE-GUIDE.md) · [**Medium write-ups**](docs/MEDIUM-ARTICLES.md) · [**Known limitations**](docs/VALIDATION.md)
+[Scenario Register](docs/SCENARIO-REGISTER.md) · [Evidence Guide](docs/EVIDENCE-GUIDE.md) · [Medium Articles](docs/MEDIUM-ARTICLES.md) · [Known Limitations](docs/VALIDATION.md)
 
 ---
 
-## 01 — Project objective
+## 01 — Project Overview
 
-I created this home lab to practise real L1/L2 service desk workflows: receiving a ticket, reproducing the issue, investigating the cause, applying a controlled fix, verifying the outcome and documenting the result.
+I built this home lab to develop practical L1/L2 IT Support skills using enterprise-style tools and troubleshooting workflows.
 
-**Project scope:** 23 Jira work-item IDs and a separate Win32 application-deployment exercise, across **24 recorded practical work items**. The project roadmap reached **Scenario 28**; this is not a claim that 28 separate scenarios were completed. I collected 203 screenshots as working evidence and selected a smaller public-facing set.
+The portfolio documents 24 practical work items across Jira Service Management, Active Directory, Windows troubleshooting, networking, Microsoft 365 and Intune. Completed, partial and unresolved work is identified in the scenario register.
 
-## 02 — Tools used
+My troubleshooting workflow:
 
-| Domain | Technologies |
-| --- | --- |
-| Ticketing / ITSM | Jira Service Management, queues, SLAs, incident / problem / change records |
-| Windows & identity | Windows Server, AD DS, DNS, DHCP, GPO, NTFS permissions |
-| Microsoft cloud | Microsoft Entra ID, Microsoft 365, Exchange Online, OneDrive / SharePoint |
-| Endpoint administration | Microsoft Intune, BitLocker, application deployment, Windows Update |
-| Network & remote support | WireGuard VPN, RDP, Quick Assist, Event Viewer, PowerShell |
-| Lab infrastructure | VMware Workstation and Windows test VMs; Excel asset register (AST-001) |
+**Ticket → Investigation → Troubleshooting → Resolution or Workaround → Verification → Documentation**
 
-## 03 — How I built it
+The project includes configuration evidence, screenshots, documented technical limitations and five detailed Medium articles.
+
+## 02 — Published Technical Articles
+
+The following articles document my practical work, investigations, configurations and results.
+
+| Part | Technical Area | Article |
+|---|---|---|
+| 01 | Service Desk & Employee Lifecycle | [Read article](https://medium.com/@shamin.islam.professional/from-onboarding-to-offboarding-building-an-it-service-desk-home-lab-4a8e52fffde4) |
+| 02 | Active Directory & Identity Management | [Read article](https://medium.com/@shamin.islam.professional/five-hands-on-identity-support-cases-active-directory-group-policy-and-entra-id-84d284ea2803) |
+| 03 | Windows Desktop & Networking | [Read article](https://medium.com/@shamin.islam.professional/six-hands-on-windows-and-network-support-cases-dns-dhcp-vpn-rdp-and-more-da3370b3d199) |
+| 04 | Microsoft 365 Administration | [Read article](https://medium.com/@shamin.islam.professional/four-hands-on-microsoft-365-support-cases-exchange-teams-onedrive-and-sharepoint-517285b0eddd) |
+| 05 | Microsoft Intune & Endpoint Security | [Read article](https://medium.com/@shamin.islam.professional/four-hands-on-microsoft-intune-labs-7-zip-windows-update-bitlocker-and-autopilot-797f8bf491ad) |
+
+[View detailed article index](docs/MEDIUM-ARTICLES.md)
+
+## 03 — Tools and Technologies
+
+| Area | Technologies and Skills |
+|---|---|
+| Service Desk / ITSM | Jira Service Management, tickets, SLAs, incident, problem and change management |
+| Windows Administration | Windows Server, Windows 11, Event Viewer, PowerShell, troubleshooting |
+| Active Directory | AD DS, DNS, DHCP, Group Policy, user and group administration, NTFS permissions |
+| Microsoft 365 | Exchange Online, Outlook, Teams, OneDrive, SharePoint |
+| Identity and Access | Microsoft Entra ID, MFA, SSPR, user access management |
+| Endpoint Management | Microsoft Intune, Win32 application deployment, Windows Update, BitLocker, Autopilot |
+| Networking and Remote Support | TCP/IP, DNS, DHCP, WireGuard VPN, RDP, Quick Assist |
+| Lab Infrastructure | VMware Workstation, Windows virtual machines, Excel asset register |
+
+## 04 — Lab Architecture
 
 ```mermaid
 flowchart TB
     J[Jira Service Management<br/>Requests · Incidents · SLAs]
-    subgraph LAB[Local VMware test environment]
-       DC[DC01<br/>Active Directory · DNS · DHCP · GPO]
-       WS[Windows test endpoints<br/>SOC-WS01 · IT-LT02]
-       DC <-->|domain and network exercises| WS
+
+    subgraph LAB[Local VMware Lab]
+        DC[DC01<br/>AD DS · DNS · DHCP · GPO]
+        WS[Windows Endpoints<br/>SOC-WS01 · IT-LT02]
+        DC <-->|Domain and network labs| WS
     end
-    subgraph CLOUD[Microsoft 365 cloud lab]
-       EN[Microsoft Entra ID]
-       MS[Microsoft 365<br/>Exchange · OneDrive · SharePoint]
-       IN[Microsoft Intune<br/>Compliance · Apps · BitLocker]
-       EN --- MS
-       EN --- IN
+
+    subgraph CLOUD[Microsoft 365 Cloud Lab]
+        EN[Microsoft Entra ID]
+        MS[Exchange · OneDrive · SharePoint]
+        IN[Microsoft Intune<br/>Apps · Compliance · BitLocker]
+        EN --- MS
+        EN --- IN
     end
-    WS -.->|cloud-joined test cases| EN
-    IN -.->|endpoint policies| WS
-    J -.->|documented service requests| LAB
-    J -.->|documented support cases| CLOUD
+
+    WS -.->|Cloud device exercises| EN
+    IN -.->|Endpoint management| WS
+    J -.->|Support tickets| LAB
+    J -.->|Support tickets| CLOUD
 ```
 
-*Architecture boundary: the local Active Directory domain and Microsoft cloud tenant were used for separate exercises. Hybrid Entra Connect synchronisation was not implemented.*
+**Architecture note:** Local Active Directory and Microsoft Entra ID were used for separate exercises. Hybrid identity synchronisation using Entra Connect was not implemented.
 
-**Workflow:** Jira request → investigate → configure / remediate → verify → evidence → ticket update. [Browse the full scenario index](docs/SCENARIO-REGISTER.md).
+## 05 — Troubleshooting and Lessons Learned
 
-## 04 — Issues and lessons learned
+### BitLocker Encryption — Resolved
 
-### BitLocker — resolved
+**Issue:** BitLocker encryption initially failed on a VMware Windows workstation.
 
-**Issue:** Encryption initially failed on a lab workstation. Windows Event ID 853 led to a boot-media investigation. After disconnecting the attached bootable ISO, I verified BitLocker protection and the Intune encryption report.
+**Investigation:** Windows BitLocker-API Event ID 853 identified attached bootable media.
 
-[Investigative screenshot](evidence/166c-bitlocker-event-853-root-cause.png) · [Verified encryption evidence](evidence/169-intune-device-encryption-status-report.png)
+**Resolution:** Disconnected the bootable ISO from the VMware virtual CD/DVD drive and retried encryption.
 
-### Windows Autopilot — partially completed
+**Verification:** Confirmed BitLocker protection and reviewed Intune device encryption reporting.
 
-**Issue:** Autopilot device registration, deployment-profile assignment, automatic naming and Entra join succeeded, but Intune MDM enrollment did not complete. I corrected an MDM user-scope exclusion; later manual enrollment returned `0x80180024`. Further remediation was deferred.
+[View troubleshooting evidence](evidence/166c-bitlocker-event-853-root-cause.png)
 
-[Autopilot assignment evidence](evidence/181-intune-autopilot-profile-assigned.png) · [Scope and outcome notes](docs/VALIDATION.md)
+### Windows Autopilot — Partially Completed
 
-### Teams / ITIL — limitations documented
+**Goal:** Register and provision a Windows workstation using an Autopilot deployment profile.
 
-Teams functionality was restored through an Edge workaround, while the Chrome-specific fault and related problem / change records remained unresolved in the latest evidence. I did not represent those records as closed.
+**Successful:** Device registration, dynamic group membership, profile assignment, device naming and Microsoft Entra join.
 
-## 05 — Screenshots and results
+**Unresolved:** Intune MDM enrollment did not complete. A later manual enrollment attempt returned error `0x80180024`.
 
-The images below are **selected evidence**, not a complete 203-image gallery. Click an image to open its original full-frame view.
+**Lesson:** Autopilot registration, Entra joining and Intune MDM enrollment require separate verification.
 
-### Jira service desk — request intake
+[View Autopilot assignment](evidence/181-intune-autopilot-profile-assigned.png)
 
-[![Jira onboarding request](evidence/08-jira-employee-onboarding-request.png)](evidence/08-jira-employee-onboarding-request.png)
+### Microsoft Teams — Workaround Applied
 
-*Evidence: the employee onboarding service request and its ticket details.*
+**Issue:** Teams camera functionality failed in Chrome.
 
-### Network troubleshooting — DNS recovery
+**Workaround:** Camera, microphone, speaker and network checks succeeded using Microsoft Edge.
 
-[![DNS resolution and HTTP connectivity verification](evidence/59-dns-resolution-and-http-connectivity-success.png)](evidence/59-dns-resolution-and-http-connectivity-success.png)
+**Limitation:** The original Chrome-specific issue and related problem/change records remained unresolved in the recorded evidence.
 
-*Evidence: DNS and HTTP connectivity after troubleshooting; the accompanying ticket records the incident lifecycle.*
+[View verification and limitations](docs/VALIDATION.md)
 
-### Intune — Win32 app deployment
+## 06 — Selected Technical Evidence
 
-[![Intune required app installation report](evidence/155-intune-successful-application-deployment-report.png)](evidence/155-intune-successful-application-deployment-report.png)
+These screenshots represent selected results from the lab. Additional evidence and detailed troubleshooting explanations are available in the linked Medium articles.
 
-*Evidence: Intune device-installation status for the 7-Zip deployment.*
+| Jira Service Desk — Onboarding | DNS & Network Troubleshooting |
+|---|---|
+| [![Jira onboarding request](evidence/08-jira-employee-onboarding-request.png)](evidence/08-jira-employee-onboarding-request.png) | [![DNS connectivity verification](evidence/59-dns-resolution-and-http-connectivity-success.png)](evidence/59-dns-resolution-and-http-connectivity-success.png) |
+| Employee onboarding request | DNS resolution and HTTP connectivity verified |
 
-### BitLocker — verified encryption
+| Intune — Application Deployment | BitLocker — Encryption Verification |
+|---|---|
+| [![Intune deployment report](evidence/155-intune-successful-application-deployment-report.png)](evidence/155-intune-successful-application-deployment-report.png) | [![BitLocker encryption report](evidence/169-intune-device-encryption-status-report.png)](evidence/169-intune-device-encryption-status-report.png) |
+| Successful 7-Zip deployment report | Intune device encryption status |
 
-[![Intune encryption status](evidence/169-intune-device-encryption-status-report.png)](evidence/169-intune-device-encryption-status-report.png)
+[View additional screenshots and evidence descriptions](docs/EVIDENCE-GUIDE.md)
 
-*Evidence: encryption report for the managed lab endpoint; not proof of every possible recovery workflow.*
+## 07 — Documentation
 
-### Offboarding — cloud account administration
-
-[![Entra user disabled](evidence/187-entra-offboarding-account-disabled.png)](evidence/187-entra-offboarding-account-disabled.png)
-
-*Evidence: Entra account disablement. An interactive blocked-login test was not completed.*
-
-[**See evidence descriptions and additional screenshots**](docs/EVIDENCE-GUIDE.md)
-
----
-
-## Explore all practical scenarios
-
-The full [**scenario register**](docs/SCENARIO-REGISTER.md) covers the work from onboarding and asset tracking to AD, networking, Microsoft 365, Intune, BitLocker, Autopilot and cloud offboarding. It preserves the difference between *scenario numbers*, *Jira IDs* and *verified outcomes*.
-
-## Read the detailed Medium write-ups
-### Published Articles
-- [01 — Service Desk & Employee Lifecycle](https://medium.com/@shamin.islam.professional/from-onboarding-to-offboarding-building-an-it-service-desk-home-lab-4a8e52fffde4?postPublishedType=initial)
-- [02 — Active Directory & Identity Management](https://medium.com/@shamin.islam.professional/five-hands-on-identity-support-cases-active-directory-group-policy-and-entra-id-84d284ea2803?postPublishedType=initial)
-- [03 — Windows Desktop & Networking](https://medium.com/@shamin.islam.professional/six-hands-on-windows-and-network-support-cases-dns-dhcp-vpn-rdp-and-more-da3370b3d199)
-- [04 — Microsoft 365 Administration](https://medium.com/@shamin.islam.professional/four-hands-on-microsoft-365-support-cases-exchange-teams-onedrive-and-sharepoint-517285b0eddd?postPublishedType=initial)
--  [05 — Microsoft Intune & Endpoint Security](https://medium.com/@shamin.islam.professional/four-hands-on-microsoft-intune-labs-7-zip-windows-update-bitlocker-and-autopilot-797f8bf491ad?postPublishedType=repub)
-
-
-
-
-
-[**Medium article index and link instructions**](docs/MEDIUM-ARTICLES.md)
+- [Scenario Register](docs/SCENARIO-REGISTER.md) — Recorded tasks, Jira IDs and outcomes.
+- [Evidence Guide](docs/EVIDENCE-GUIDE.md) — Selected technical screenshots and explanations.
+- [Verification and Limitations](docs/VALIDATION.md) — Incomplete exercises and testing boundaries.
+- [Medium Articles](docs/MEDIUM-ARTICLES.md) — Detailed technical walkthroughs.
 
 ---
 
+**Project Focus:** Enterprise IT Support · Service Desk · Windows Administration · Identity Management · Microsoft 365 · Endpoint Security
